@@ -1,0 +1,22 @@
+# Node modules
+node_modules/
+admin-dashboard/node_modules/
+
+# Environment variables
+.env
+backend/.env
+
+# Build outputs
+dist/
+admin-dashboard/dist/
+.angular/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

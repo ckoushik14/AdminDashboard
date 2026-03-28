@@ -1,0 +1,79 @@
+<div class="h-screen flex items-center justify-center bg-[#0a0a0a] font-sans text-gray-900 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+  <!-- Decorative Background Glows -->
+  <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-cyan-600/5 rounded-full blur-[120px]"></div>
+  <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-600/5 rounded-full blur-[120px]"></div>
+
+  <div class="max-w-md w-full relative z-10 py-4">
+    <div class="glass-card p-8 sm:p-10 rounded-3xl shadow-2xl space-y-6 bg-white/5 border-white/5">
+      <div class="text-center">
+        <div class="inline-block p-3 rounded-2xl bg-cyan-600 shadow-xl shadow-cyan-600/20 mb-4 scale-90 sm:scale-100">
+          <span class="text-2xl">🛡️</span>
+        </div>
+        <h2 class="text-2xl font-black text-white tracking-widest uppercase">
+          Login
+        </h2>
+      </div>
+
+      <form class="space-y-4" (ngSubmit)="login()">
+        @if (!mfaRequired) {
+          <div class="space-y-3">
+            <div class="relative group">
+              <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 text-sm group-focus-within:text-cyan-400">📧</span>
+              <input id="email-address" name="email" type="email" autocomplete="email" required [(ngModel)]="email" 
+                     class="block w-full pl-12 pr-4 py-3.5 bg-slate-900/50 border border-white/5 rounded-2xl text-white placeholder-slate-600 focus:outline-none focus:ring-1 focus:ring-cyan-500 transition-all hover:bg-slate-900/80 text-sm" 
+                     placeholder="Email Address">
+            </div>
+            <div class="relative group">
+              <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 text-sm group-focus-within:text-cyan-400">🔑</span>
+              <input id="password" name="password" type="password" autocomplete="current-password" required [(ngModel)]="password" 
+                     class="block w-full pl-12 pr-4 py-3.5 bg-slate-900/50 border border-white/5 rounded-2xl text-white placeholder-slate-600 focus:outline-none focus:ring-1 focus:ring-cyan-500 transition-all hover:bg-slate-900/80 text-sm" 
+                     placeholder="Password">
+            </div>
+          </div>
+        } @else {
+          <div class="space-y-4 text-center">
+            <div class="p-4 rounded-xl bg-cyan-500/10 border border-cyan-500/20">
+              <p class="text-cyan-300 font-bold mb-0.5 tracking-wide text-xs">MFA Verification Issued</p>
+              <p class="text-[9px] text-slate-400 uppercase tracking-widest">Protocol Code Required</p>
+            </div>
+            
+            <input id="otp" name="otp" type="text" autocomplete="off" required [(ngModel)]="otp" 
+                   class="block w-full px-4 py-5 bg-slate-900/50 border-2 border-cyan-500/30 rounded-2xl text-white text-center text-3xl font-black tracking-[0.5em] focus:outline-none focus:ring-4 focus:ring-cyan-500/20 focus:border-cyan-500 transition-all" 
+                   placeholder="••••••">
+          </div>
+        }
+        
+        @if (error) {
+          <div class="flex items-center gap-2 p-3 bg-rose-500/10 border border-rose-500/20 rounded-xl text-rose-400 text-[9px] font-black uppercase tracking-wider animate-shake">
+            <span>⛔</span> {{ error }}
+          </div>
+        }
+
+        <button type="submit" [disabled]="loading" 
+                class="w-full flex justify-center py-3.5 px-4 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white text-xs font-black uppercase tracking-widest rounded-2xl shadow-xl shadow-cyan-600/20 transition-all transform active:scale-95 disabled:opacity-50">
+          {{ loading ? 'Synchronizing...' : (mfaRequired ? 'Authorize' : 'Authenticate') }}
+        </button>
+      </form>
+
+      <!-- Minimal Demo Access -->
+      <div class="pt-4 border-t border-white/5">
+        <p class="text-[8px] text-center font-black text-slate-500 uppercase tracking-[0.2em] mb-3 opacity-50">Quick-Load Demo Profiles</p>
+        <div class="grid grid-cols-3 gap-2">
+          <button (click)="email='test-admin@gmail.com'; password='Password123'" class="bg-white/5 hover:bg-cyan-500/10 px-1 py-2 rounded-xl transition-all border border-white/5 group">
+            <p class="text-[8px] font-black text-cyan-400 group-hover:text-cyan-300">ADMIN</p>
+          </button>
+          <button (click)="email='test-manager@gmail.com'; password='Password123'" class="bg-white/5 hover:bg-amber-500/10 px-1 py-2 rounded-xl transition-all border border-white/5 group">
+            <p class="text-[8px] font-black text-amber-500 group-hover:text-amber-400">MANAGER</p>
+          </button>
+          <button (click)="email='test-user@gmail.com'; password='Password123'" class="bg-white/5 hover:bg-slate-500/10 px-1 py-2 rounded-xl transition-all border border-white/5 group">
+            <p class="text-[8px] font-black text-slate-400 group-hover:text-slate-300">USER</p>
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <p class="mt-4 text-center text-[8px] font-black text-slate-600 uppercase tracking-[0.2em] opacity-30">
+      &copy; 2026 Dashboard &bull; Secure Protocol 
+    </p>
+  </div>
+</div>

@@ -1,0 +1,94 @@
+<!-- App Layout Shell -->
+<div class="flex h-screen bg-gray-50 font-sans text-gray-900">
+
+  <!-- Sidebar -->
+  @if (showSidebar()) {
+  <aside class="w-68 min-h-screen border-r border-white/5 hidden md:block transition-all flex flex-col"
+    style="background-color: var(--brand-midnight)">
+    <div class="p-8">
+      <div class="flex items-center gap-4 mb-10">
+
+        <h1 class="text-xl font-bold text-white tracking-wide">
+          Dashboard
+        </h1>
+      </div>
+
+      <nav class="space-y-2">
+        @if (userRole() === 'admin' || userRole() === 'manager') {
+        <a routerLink="/dashboard" routerLinkActive="bg-white/5 text-cyan-400 border-r-4 border-cyan-400"
+          class="flex items-center gap-3 px-4 py-3.5 text-slate-400 rounded-lg transition-all hover:bg-white/5 hover:text-white group">
+          <span class="text-xl group-hover:scale-110 transition-transform">📊</span>
+          <span class="font-bold text-sm tracking-wide">Dashboard</span>
+        </a>
+
+        <a routerLink="/users" routerLinkActive="bg-white/5 text-cyan-400 border-r-4 border-cyan-400"
+          class="flex items-center gap-3 px-4 py-3.5 text-slate-400 rounded-lg transition-all hover:bg-white/5 hover:text-white group">
+          <span class="text-xl group-hover:scale-110 transition-transform">👥</span>
+          <span class="font-bold text-sm tracking-wide">Users</span>
+        </a>
+        }
+
+        <a routerLink="/products" routerLinkActive="bg-white/5 text-cyan-400 border-r-4 border-cyan-400"
+          class="flex items-center gap-3 px-4 py-3.5 text-slate-400 rounded-lg transition-all hover:bg-white/5 hover:text-white group">
+          <span>📦</span> <span class="font-bold text-sm tracking-wide">Products</span>
+        </a>
+        <a routerLink="/orders" routerLinkActive="bg-white/5 text-cyan-400 border-r-4 border-cyan-400"
+          class="flex items-center gap-3 px-4 py-3.5 text-slate-400 rounded-lg transition-all hover:bg-white/5 hover:text-white group">
+          <span>🛒</span> <span class="font-bold text-sm tracking-wide">Orders</span>
+        </a>
+
+        <div class="pt-8 mt-8 border-t border-white/5"></div>
+
+        <a routerLink="/change-password" routerLinkActive="bg-white/5 text-cyan-400 border-r-4 border-cyan-400"
+          class="flex items-center gap-3 px-4 py-3.5 text-slate-500 rounded-lg transition-all hover:bg-white/5 hover:text-white group">
+          <span>🔑</span> <span class="font-bold text-sm tracking-wide">Change Password</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="mt-auto p-6">
+      <button (click)="logout()"
+        class="w-full flex items-center justify-center gap-2 py-3 px-4 bg-white/5 hover:bg-rose-500/10 hover:text-rose-500 text-slate-400 font-bold rounded-2xl border border-white/5 transition-all active:scale-95">
+        <span>🚪</span> Logout
+      </button>
+    </div>
+  </aside>
+  }
+
+  <!-- Main Content Area -->
+  <main class="flex-1 overflow-y-auto bg-slate-50/50">
+    <!-- Top Header -->
+    @if (showSidebar()) {
+    <header
+      class="sticky top-0 z-10 glass-card mx-6 mt-6 rounded-2xl px-8 py-4 flex items-center justify-between transition-all">
+      <div>
+        <h2 class="text-sm font-bold text-slate-400 uppercase tracking-widest leading-none mb-1">Welcome back</h2>
+        <p class="text-xl font-black text-slate-800 tracking-tight">System Overview</p>
+      </div>
+
+      <div class="flex items-center gap-6">
+        <div class="flex items-center gap-3 bg-white px-4 py-2 rounded-xl shadow-sm border border-slate-100">
+          <div
+            class="w-8 h-8 rounded-lg bg-cyan-500 flex items-center justify-center text-white font-bold text-xs shadow-md shadow-cyan-500/20 uppercase">
+            {{ userRole() ? userRole()[0] : 'U' }}
+          </div>
+          <div class="hidden sm:block text-right">
+            <p class="text-xs font-bold text-slate-900 leading-none mb-0.5 capitalize">{{ userRole() || 'User' }}</p>
+            <p class="text-[10px] font-medium text-slate-400 uppercase tracking-tighter">Active Session</p>
+          </div>
+        </div>
+
+        <button (click)="logout()"
+          class="bg-slate-950 text-white px-5 py-2.5 rounded-xl text-sm font-bold hover:bg-slate-900 transition-all shadow-lg shadow-slate-900/10 active:scale-95 border border-white/10">
+          Logout
+        </button>
+      </div>
+    </header>
+    }
+    <!-- Page Content -->
+    <div class="flex-1 overflow-y-auto p-4 md:p-8">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+
+</div>
